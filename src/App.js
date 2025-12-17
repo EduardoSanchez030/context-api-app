@@ -1,25 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+//import BlogPage from "./components/BlogPage";
+import { ThemeProvider } from "./context/ThemeProvider";
+import ContentComponent from "./components/ContentComponent";
+//import { useContext } from "react";
+//import MessageContext from "./context/MessageContext";
+//import UserInfoContext from "./context/UserInfoContext";
 
 function App() {
+  //const message = "Hello World";
+  //const userInfo = { username: "Admin", isAdmin: "true" };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <ContentComponent></ContentComponent>
+    </ThemeProvider>
+    /*  <UserInfoContext.Provider value={userInfo}>
+      <BlogPage></BlogPage>
+    </UserInfoContext.Provider> */
+
+    /* <div>
+     { <MessageContext.Provider value={message}>
+        <ComponentA></ComponentA>
+      </MessageContext.Provider> }
+    </div>*/
   );
 }
 
 export default App;
+
+/* function ComponentA() {
+  return <ComponentB></ComponentB>;
+}
+
+function ComponentB() {
+  const message = useContext(MessageContext);
+
+  return <div>Message: {message}</div>;
+} */

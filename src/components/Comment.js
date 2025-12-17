@@ -1,0 +1,9 @@
+export default function Comment({ username, isAdmin }) {
+  return (
+    <div>
+      <h3>Comments</h3>
+      <p>Loged in as {username}</p>
+      {isAdmin && <button>Edit Comment</button>}
+    </div>
+  );
+}
